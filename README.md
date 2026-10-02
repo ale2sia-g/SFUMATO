@@ -17,7 +17,7 @@
 SFUMATO is a Bayesian probabilistic clustering and visualisation pipeline for spatial transcriptomics.
 It uses spatial binning, sparse dimensionality reduction, and Bayesian Gaussian mixture modelling to identify spatial niches while preserving uncertainty information and enabling interpretable colour-based visualisation.
 
-The pipeline is config-driven: the same config file is used for CPU preprocessing, GPU BGM clustering, local runs, optional UMAP/embedding plots, and Alvis SLURM jobs.
+The pipeline is config-driven: the same config file is used for CPU preprocessing, GPU BGM clustering, local runs, optional UMAP/embedding plots, and SLURM jobs.
 
 ## Repository Structure
 

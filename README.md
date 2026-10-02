@@ -362,7 +362,7 @@ Alessia Giustolisi\*, Christophe Avenel\*†, Carolina Wählby\*†
 
 ## Citation
 
-Coming soon
+A. Giustolisi, C. Avenel, C. Wählby, "SFUMATO: Bayesian probabilistic clustering for uncertainty-aware spatial transcriptomics analysis and mapping", bioRxiv 2026.09.25.754409; doi: https://doi.org/10.64898/2026.09.25.754409
 
 ## License
 This project is licensed under the MIT License. See the LICENSE file for details.

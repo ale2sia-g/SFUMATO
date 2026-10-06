@@ -15,7 +15,9 @@
 ---
 
 SFUMATO is a Bayesian probabilistic clustering and visualisation pipeline for spatial transcriptomics.
-It uses spatial binning, sparse dimensionality reduction, and Bayesian Gaussian mixture modelling to identify spatial niches while preserving uncertainty information and enabling interpretable colour-based visualisation.
+It uses spatial binning, sparse dimensionality reduction, and Bayesian Gaussian mixture modelling to perform clustering while preserving uncertainty information and enabling interpretable colour-based visualisation.
+
+SFUMATO's goal is to go beyond conventional hard clustering, and intuitively visualize both sharp boundaries and gradual transitions in gene expression, while using colour to encode transcriptional similarity between clusters and uncertainty in cluster assignment.
 
 The pipeline is config-driven: the same config file is used for CPU preprocessing, GPU BGM clustering, local runs, optional UMAP/embedding plots, and SLURM jobs.
 
@@ -137,7 +139,7 @@ The config controls:
     "k_list": [15, 20, 25, 30],
     "bgm_oversample": 1.5,
     "min_genes_per_bin": 120,
-    "bin_width": 40,
+    "bin_width": 40,                ← this decides the scale of the clustering. Wider bin: niche level. Small bin: cell level.
     "factor": 8,
     "seed": 8,
     "comp": 10,

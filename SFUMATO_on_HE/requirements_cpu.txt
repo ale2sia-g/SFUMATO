@@ -1,0 +1,10 @@
+# Steps 00, 03, 05, 06, 07 (no GPU, no foundation models). Python 3.13.
+# Versions used for the published analysis.
+numpy==2.3.2
+scipy==1.16.1
+pandas==2.3.1
+h5py==3.16.0
+shapely==2.2.0
+tifffile==2026.11.16
+pillow==13.0.0
+matplotlib==3.11.2

@@ -1,0 +1,116 @@
+{
+  "_comment": "SFUMATO on H&E foundation-model embeddings, Xenium FFPE Human Breast Cancer Rep1. Relative paths are resolved against the SFUMATO_on_HE folder. Cluster IDs are 1-based (1..K).",
+
+  "paths": {
+    "_comment": "Local data and outputs; nothing here is part of the repository. sfumato_dir = SFUMATO repository root (default: the parent of SFUMATO_on_HE).",
+    "slide_ome_tiff": "data/Xenium_FFPE_Human_Breast_Cancer_Rep1_he_image.ome.tif",
+    "slide_openslide_tiff": "data/Xenium_FFPE_Human_Breast_Cancer_Rep1_he_image_openslide.tif",
+    "transcripts_csv_gz": "data/Xenium_FFPE_Human_Breast_Cancer_Rep1_outs/transcripts.csv.gz",
+    "xenium_semantic_masks_dir": "data/semantic_masks_breast_BIN40_F8",
+    "reference_tiles": "reference/selected_tiles_grid.csv",
+    "outputs_dir": "outputs",
+    "sfumato_dir": null
+  },
+
+  "slide": {
+    "mpp_um": 0.363788
+  },
+
+  "xenium": {
+    "um_per_px": 0.2125,
+    "image_size_px": [35416, 25778],
+    "control_pattern": "NegControl|BLANK",
+    "_affine_comment": "10x alignment matrix: [x_xen, y_xen, 1] = A @ [x_he, y_he, 1], H&E level-0 px -> Xenium px.",
+    "he_to_xenium_affine": [
+      [1.7125010585876286, 0.008345081015717404, -10397.19948741904],
+      [0.008345081015717404, -1.7125010585876286, 37211.538978661185],
+      [0.0, 0.0, 1.0]
+    ]
+  },
+
+  "grid": {
+    "_comment": "Regular tile grid on the H&E level-0 image (0.363788 um/px): tile 352 px = 256 px at 0.5 um/px (256 x 0.5 / 0.363788 = 351.86, rounded); step 176 px = 128 px at 0.5 um/px (overlap 128 x 0.5 / 0.363788 = 175.93, rounded; 352 - 176 = 176); effective 0.50021 um/px. Tile (row, col) has top-left (origin_x + col * step, origin_y + row * step).",
+    "origin_native_px": [0, 0],
+    "tile_native_px": 352,
+    "step_native_px": 176,
+    "cols": 175,
+    "rows": 138
+  },
+
+  "tiling": {
+    "_comment": "256 px tiles at 0.5 um/px, stride 128 px (overlap 128 px); native tiles resized with cv2.INTER_AREA; both encoders see the central 224 px. tissue_segmenter, holes_are_tissue, touch_threshold: optional GrandQC selection only.",
+    "tile_px": 256,
+    "mpp_um": 0.5,
+    "overlap_px": 128,
+    "touch_threshold": 0.0,
+    "tissue_segmenter": "grandqc",
+    "holes_are_tissue": true,
+    "encoder_input_px": 224,
+    "batch_size": 128,
+    "num_workers": 12,
+    "device": "cuda:0"
+  },
+
+  "selection": {
+    "_comment": "Published selection (reference/selected_tiles_grid.csv): central 128 px of the tile (centre_fraction 0.5 of the side) at least 50% inside the GrandQC tissue polygons AND at least 50% inside the transcript rectangle.",
+    "centre_fraction": 0.5,
+    "min_centre_in_tissue": 0.5,
+    "min_centre_in_transcript_rectangle": 0.5
+  },
+
+  "sfumato": {
+    "n_svd": 20,
+    "svd_seed": 8,
+    "bgm_components": 33,
+    "bgm_weight_prior": 1.0,
+    "bgm_seed": 8,
+    "merge_method": "complete",
+    "colormap": ["gist_ncar", 0.08, 0.92],
+    "color_mix_alpha": 50.0,
+    "K": 17,
+    "device": "cuda"
+  },
+
+  "kernel": {
+    "_comment": "kernel = weights / divisor, one weight per 64 x 64 px subtile of a 256 x 256 px tile.",
+    "subtile_px": 64,
+    "weights": [
+      [9, 39, 39, 9],
+      [39, 169, 169, 39],
+      [39, 169, 169, 39],
+      [9, 39, 39, 9]
+    ],
+    "divisor": 256
+  },
+
+  "maps": {
+    "downsample": 9
+  },
+
+  "masks": {
+    "_comment": "Summed posterior of the group's clusters on the centre subtiles, projected to Xenium px (nearest subtile), two-threshold reconstruction relative to the map maximum, then removal of objects < (3 b)^2 px and filling of holes < (4 b)^2 px with b = reference_scale_px (Xenium px).",
+    "low_threshold": 0.10,
+    "high_threshold": 0.30,
+    "threshold_scale": "relative",
+    "reference_scale_px": 301.1765
+  },
+
+  "compartments": {
+    "_comment": "file prefix of the Xenium and pathologist masks in xenium_semantic_masks_dir (<prefix>_mask.png, <prefix>_annotation_mask.png)",
+    "Invasive": "Invasive",
+    "DCIS": "DCIS_like"
+  },
+
+  "encoders": {
+    "gigapath": {
+      "label": "GigaPath",
+      "embeddings_file": "embeddings_gigapath.h5",
+      "cluster_groups": {"Invasive": [5, 6, 7, 8], "DCIS": [1, 2, 4], "excluded": [3]}
+    },
+    "uni2h": {
+      "label": "UNI2-h",
+      "embeddings_file": "embeddings_uni2h.h5",
+      "cluster_groups": {"Invasive": [1, 2, 3], "DCIS": [4, 5, 6, 8], "excluded": [7]}
+    }
+  }
+}

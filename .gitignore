@@ -18,3 +18,16 @@ semantic_masks*/
 
 convert_*.py 
 extract_*.py
+
+# experimental data (annotations, images, arrays, model weights)
+*.geojson
+*.tif
+*.tiff
+*.h5
+*.h5ad
+*.npz
+*.npy
+*.parquet
+*.safetensors
+*.pt
+*.pth

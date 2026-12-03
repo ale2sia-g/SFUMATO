@@ -1,0 +1,40 @@
+# Only code, configuration and documentation belong in this folder.
+data/
+outputs/
+weights/
+hf_cache/
+__pycache__/
+*.pyc
+
+# images, slides, arrays, tables, model files
+*.tif
+*.tiff
+*.ome.tif
+*.svs
+*.ndpi
+*.dzi
+*.png
+*.jpg
+*.jpeg
+*.h5
+*.h5ad
+*.hdf5
+*.npz
+*.npy
+*.csv
+*.csv.gz
+*.parquet
+*.gz
+*.zip
+*.geojson
+*.pt
+*.pth
+*.ckpt
+*.bin
+*.safetensors
+*.log
+*.out
+*.err
+
+# exception: reference list of the published tiles (grid row/column indices only)
+!reference/selected_tiles_grid.csv

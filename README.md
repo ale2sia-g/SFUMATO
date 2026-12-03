@@ -80,6 +80,12 @@ Transcript-level input files should be placed in `transcripts_files/`. For examp
 "input_csv": "transcripts_files/xenium_mouse.csv"
 ```
 
+## SFUMATO on H&E foundation-model embeddings
+
+SFUMATO can also be applied to histopathology foundation-model embeddings, including GigaPath and UNI2-h.
+
+The [`SFUMATO_on_HE/`](SFUMATO_on_HE/) directory contains the analysis scripts, configuration, and an example notebook for the human breast cancer dataset. See the [H&E pipeline README](SFUMATO_on_HE/README.md) for instructions.
+
 ## Installation
 
 ```bash
